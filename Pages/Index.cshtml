@@ -1,0 +1,159 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Website SEO Audit Tool</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="mb-3">
+                        <label class="form-label">Website URL</label>
+
+                        <input type="url"
+                               class="form-control"
+                               id="urlInput"
+                               placeholder="https://example.com">
+                    </div>
+
+                    <button class="btn btn-primary"
+                            id="auditBtn">
+                        Audit Website
+                    </button>
+
+                    <div id="loading" class="mt-3 d-none">
+
+                        <div class="spinner-border text-primary"></div>
+
+                        <span class="ms-2">
+                            Auditing website...
+                        </span>
+
+                    </div>
+
+                    <div id="errorBox"
+                         class="alert alert-danger mt-3 d-none">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row mt-4 d-none"
+         id="resultSection">
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card border-success">
+                <div class="card-body">
+                    <h6>HTTP Status</h6>
+                    <h2 id="httpStatus"></h2>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card border-info">
+                <div class="card-body">
+                    <h6>Response Time</h6>
+                    <h2 id="responseTime"></h2>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card border-primary">
+                <div class="card-body">
+                    <h6>Word Count</h6>
+                    <h2 id="wordCount"></h2>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+            <div class="card">
+                <div class="card-body">
+
+                    <h6>Page Title</h6>
+
+                    <p id="pageTitle"
+                       class="mb-0"></p>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+            <div class="card">
+                <div class="card-body">
+
+                    <h6>Meta Description</h6>
+
+                    <p id="metaDescription"
+                       class="mb-0"></p>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+            <div class="card">
+                <div class="card-body">
+
+                    <h6>H1 Count</h6>
+
+                    <h3 id="h1Count"></h3>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+            <div class="card">
+                <div class="card-body">
+
+                    <h6>Images Missing ALT</h6>
+
+                    <h3 id="imagesWithoutAlt"></h3>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script src="~/js/audit.js"></script>
+
+}

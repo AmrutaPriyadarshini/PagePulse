@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../PagePulse.Test/PagePulse.Test.csproj" />
+  <Project Path="PagePulse.csproj" />
+</Solution>
